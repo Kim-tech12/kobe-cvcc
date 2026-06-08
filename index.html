@@ -1,0 +1,250 @@
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Noto+Serif+JP:wght@400;600&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Noto Sans JP',sans-serif;background:#fff;color:#1a1a2e;overflow-x:hidden;}
+
+.nav{background:rgba(255,255,255,0.96);padding:12px 36px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #deeaf8;position:sticky;top:0;z-index:100;}
+.nav-logo{font-size:26px;font-weight:900;color:#2d7dd2;letter-spacing:-.5px;}
+.nav-tagline{font-size:10px;color:#667;letter-spacing:.08em;margin-top:2px;}
+.btn-nav{background:#2d7dd2;color:#fff;font-size:12px;font-weight:700;padding:10px 22px;border-radius:24px;text-decoration:none;white-space:nowrap;transition:background .2s;}
+.btn-nav:hover{background:#1a5cb0;}
+
+.hero{position:relative;height:500px;overflow:hidden;background:linear-gradient(170deg,#0d3b7a 0%,#1a6fb5 45%,#3a9fd8 80%,#6ac5ee 100%);}
+.hero-bg-circles{position:absolute;inset:0;overflow:hidden;}
+.hero-bg-circles span{position:absolute;border-radius:50%;background:rgba(255,255,255,0.06);}
+.hero-bg-circles span:nth-child(1){width:500px;height:500px;top:-150px;right:-80px;}
+.hero-bg-circles span:nth-child(2){width:300px;height:300px;bottom:-80px;left:40px;}
+.hero-bg-circles span:nth-child(3){width:200px;height:200px;top:60px;left:30%;}
+.hero-content{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 24px;}
+.hero-badge{background:rgba(255,255,255,0.18);border:1px solid rgba(255,255,255,0.4);color:#fff;font-size:10px;font-weight:700;letter-spacing:.25em;padding:6px 20px;border-radius:20px;margin-bottom:24px;backdrop-filter:blur(4px);}
+.hero-title{font-size:clamp(40px,8vw,72px);font-weight:900;color:#fff;letter-spacing:-.02em;line-height:1.05;margin-bottom:12px;}
+.hero-title em{font-style:normal;color:#7dd8ff;}
+.hero-subtitle{font-size:clamp(12px,1.6vw,14px);color:rgba(255,255,255,0.82);line-height:1.8;margin-bottom:32px;letter-spacing:.04em;}
+.hero-btn-primary{background:#fff;color:#1a5cb0;font-size:14px;font-weight:700;padding:15px 44px;border-radius:30px;text-decoration:none;transition:all .25s;display:inline-block;}
+.hero-btn-primary:hover{background:#e8f3ff;transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,0.15);}
+.hero-scroll{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;color:rgba(255,255,255,0.6);font-size:10px;letter-spacing:.15em;}
+.hero-scroll-bar{width:1px;height:32px;background:linear-gradient(to bottom,rgba(255,255,255,0.6),transparent);animation:scrollPulse 1.8s ease infinite;}
+@keyframes scrollPulse{0%,100%{opacity:.4;transform:scaleY(.8);}50%{opacity:1;transform:scaleY(1);}}
+
+.catch-band{background:linear-gradient(135deg,#0d3b7a 0%,#1a6fb5 60%,#3a9fd8 100%);padding:80px 40px;text-align:center;position:relative;overflow:hidden;}
+.catch-band::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");}
+.catch-en{font-size:clamp(28px,5vw,52px);font-weight:900;color:#fff;letter-spacing:-.01em;line-height:1.1;margin-bottom:20px;}
+.catch-en em{font-style:normal;color:#7dd8ff;}
+.catch-body{max-width:600px;margin:0 auto 36px;}
+.catch-body p{font-size:15px;color:rgba(255,255,255,0.92);line-height:2;letter-spacing:.03em;}
+.catch-body p strong{color:#fff;font-weight:700;}
+.catch-tags{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;}
+.catch-tag{background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.3);color:#fff;font-size:12px;font-weight:500;padding:7px 20px;border-radius:20px;letter-spacing:.05em;}
+
+.companies-sec{background:#f4f9ff;padding:56px 40px;text-align:center;}
+.co-label{font-size:12px;color:#889;letter-spacing:.2em;margin-bottom:24px;}
+.co-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;max-width:760px;margin:0 auto;}
+.co-chip{background:#fff;border:1.5px solid #c8dff5;border-radius:12px;padding:14px 20px;font-size:13px;font-weight:700;color:#1a4d8f;letter-spacing:.03em;text-align:center;}
+
+.prog-bg{background:#f4f9ff;padding:80px 40px;}
+.prog-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;max-width:860px;margin:0 auto;}
+.prog-card{background:#fff;border:1.5px solid #c8e0f8;border-radius:20px;overflow:hidden;transition:transform .28s,box-shadow .28s;cursor:pointer;}
+.prog-card:hover{transform:translateY(-6px);box-shadow:0 16px 40px rgba(45,125,210,.18);}
+.prog-card.featured{border:2.5px solid #2d7dd2;}
+.prog-img{height:120px;display:flex;align-items:center;justify-content:center;font-size:56px;position:relative;}
+.prog-img-jun{background:linear-gradient(135deg,#e0f0ff,#c8e4fa);}
+.prog-img-ko{background:linear-gradient(135deg,#e4e8ff,#ccd4f8);}
+.prog-img-dai{background:linear-gradient(135deg,#d0e8ff,#b8d8f8);}
+.prog-badge{position:absolute;top:10px;right:10px;background:#2d7dd2;color:#fff;font-size:10px;font-weight:700;padding:3px 10px;border-radius:10px;}
+.prog-body{padding:20px;}
+.prog-body h3{font-size:16px;font-weight:700;color:#1a1a2e;margin-bottom:6px;}
+.prog-week{display:inline-block;background:#e8f3ff;color:#1a5cb0;font-size:11px;font-weight:700;padding:3px 10px;border-radius:10px;margin-bottom:10px;}
+.prog-body p{font-size:12px;color:#556;line-height:1.75;margin-bottom:16px;}
+.prog-btn{display:inline-block;padding:8px 20px;border:1.5px solid #2d7dd2;border-radius:20px;font-size:12px;font-weight:700;color:#2d7dd2;text-decoration:none;transition:all .2s;}
+.prog-btn:hover{background:#2d7dd2;color:#fff;}
+.prog-btn.filled{background:#2d7dd2;color:#fff;}
+.prog-btn.filled:hover{background:#1a5cb0;}
+
+.news-sec{padding:80px 40px;max-width:860px;margin:0 auto;}
+.news-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:32px;}
+.sec-label{font-size:10px;letter-spacing:.45em;color:#2d7dd2;text-transform:uppercase;margin-bottom:8px;}
+.sec-title{font-family:'Noto Serif JP',serif;font-size:clamp(22px,3.5vw,28px);font-weight:600;color:#1a1a2e;letter-spacing:.04em;line-height:1.35;}
+.news-all{font-size:12px;color:#2d7dd2;text-decoration:none;letter-spacing:.08em;}
+.news-list{display:flex;flex-direction:column;}
+.news-row{display:grid;grid-template-columns:110px 100px 1fr;gap:16px;align-items:center;padding:18px 0;border-bottom:1px solid #e0edf8;}
+.news-row:first-child{border-top:1px solid #e0edf8;}
+.ndate{font-size:12px;color:#889;}
+.ntag{font-size:11px;font-weight:700;padding:3px 12px;border-radius:12px;white-space:nowrap;text-align:center;}
+.ntag-act{background:#e8f3ff;color:#1a5cb0;}
+.ntag-ev{background:#fff3e0;color:#b86000;}
+.ntext{font-size:13px;color:#1a1a2e;line-height:1.65;}
+.btn-more-wrap{text-align:center;margin-top:32px;}
+.btn-more{display:inline-block;padding:12px 44px;background:#2d7dd2;color:#fff;border-radius:26px;font-size:13px;font-weight:700;text-decoration:none;transition:background .2s,transform .2s;}
+.btn-more:hover{background:#1a5cb0;transform:translateY(-2px);}
+
+.footer-scene{height:220px;background:linear-gradient(180deg,#5ab8e8 0%,#8acce8 40%,#c8e8f8 70%,#d4ecf8 100%);position:relative;overflow:hidden;}
+.footer{background:#102a50;padding:36px 40px;text-align:center;}
+.footer-title{font-size:20px;font-weight:900;color:#7dd8ff;letter-spacing:-.02em;margin-bottom:12px;}
+.footer-main{font-size:12px;color:#88aad0;margin-bottom:6px;letter-spacing:.05em;}
+.footer-co{font-size:11px;color:#4d6e90;line-height:1.9;}
+
+.fade-up{opacity:0;transform:translateY(28px);transition:opacity .75s ease,transform .75s ease;}
+.fade-up.in{opacity:1;transform:translateY(0);}
+
+@media(max-width:640px){
+  .hero{height:auto;padding:80px 24px 100px;}
+  .news-row{grid-template-columns:1fr;gap:6px;}
+  .co-grid{grid-template-columns:repeat(2,1fr);}
+}
+</style>
+
+<nav class="nav">
+  <div>
+    <div class="nav-logo">KOBE CVCC</div>
+    <div class="nav-tagline">課題解決人材・次世代産業創造人材育成プログラム</div>
+  </div>
+  <a class="btn-nav" href="#">詳細を見る</a>
+</nav>
+
+<div class="hero">
+  <div class="hero-bg-circles"><span></span><span></span><span></span></div>
+  <div class="hero-content">
+    <div class="hero-badge">KOBE CVCC PROGRAM 2025</div>
+    <h1 class="hero-title">KOBE<br><em>CVCC</em></h1>
+    <p class="hero-subtitle">
+      課題解決人材・次世代産業創造人材育成プログラム
+    </p>
+    <a class="hero-btn-primary" href="#">プログラム詳細・申し込みはこちら →</a>
+  </div>
+  <div class="hero-scroll">SCROLL<div class="hero-scroll-bar"></div></div>
+</div>
+
+<div class="catch-band">
+  <div class="catch-en fade-up">求。<em>神戸から</em>リーダーへ。</div>
+  <div class="catch-body fade-up">
+    <p>企業のリアルな課題に自分なりの答えを出すことを通じて<br>価値を創造するための<strong>思考力・マインドセット・スキルを磨く</strong><br>プログラム</p>
+  </div>
+  <div class="catch-tags fade-up">
+    <span class="catch-tag">チャレンジ精神</span>
+    <span class="catch-tag">グローバル志向</span>
+    <span class="catch-tag">ハイブリッドスキル</span>
+    <span class="catch-tag">AI × ビジネス</span>
+    <span class="catch-tag">仮説思考</span>
+    <span class="catch-tag">チームで動く力</span>
+  </div>
+</div>
+
+<div class="companies-sec">
+  <div class="co-label fade-up">参加企業・主催</div>
+  <div class="co-grid fade-up">
+    <div class="co-chip">神戸市</div>
+    <div class="co-chip">KANDO株式会社</div>
+    <div class="co-chip">株式会社博報堂</div>
+    <div class="co-chip">株式会社ノエビア化粧品</div>
+    <div class="co-chip">株式会社ゴンチャロフ製菓</div>
+  </div>
+</div>
+
+<div class="prog-bg">
+  <div style="max-width:860px;margin:0 auto;">
+    <div class="fade-up" style="margin-bottom:40px;text-align:center;">
+      <div class="sec-label">Programs</div>
+      <h2 class="sec-title" style="margin-bottom:8px;">プログラム紹介・申し込み</h2>
+      <p style="font-size:13px;color:#667;">中学生から大学生まで、それぞれのステージに合わせたプログラムを用意しています。</p>
+    </div>
+    <div class="prog-grid">
+      <div class="prog-card fade-up">
+        <div class="prog-img prog-img-jun">🏫</div>
+        <div class="prog-body">
+          <h3>中学生</h3>
+          <p>社会の課題を知り、自分ごとにする最初の一歩。探究学習を通じて視野を広げる。</p>
+          <a class="prog-btn" href="#">詳細はこちら</a>
+        </div>
+      </div>
+      <div class="prog-card fade-up">
+        <div class="prog-img prog-img-ko">🎒</div>
+        <div class="prog-body">
+          <h3>高校生</h3>
+          <p>チームでアクションプランを提案。仮説思考と協働力を実践的に身につける。</p>
+          <a class="prog-btn" href="#">詳細はこちら</a>
+        </div>
+      </div>
+      <div class="prog-card featured fade-up">
+        <div class="prog-img prog-img-dai">
+          🎓
+          <div class="prog-badge">大学生向け</div>
+        </div>
+        <div class="prog-body">
+          <h3>大学生</h3>
+          <div class="prog-week">📅 8週間のプログラム</div>
+          <p>プロの講師と一緒に企業のリアルな課題に挑戦。ビジネス企画を提案し、神戸の現場で本気で成長する。</p>
+          <a class="prog-btn filled" href="#">詳細はこちら</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="news-sec">
+  <div class="news-head fade-up">
+    <div>
+      <div class="sec-label">News</div>
+      <h2 class="sec-title">お知らせ</h2>
+    </div>
+    <a class="news-all" href="#">すべて見る →</a>
+  </div>
+  <div class="news-list fade-up">
+    <div class="news-row">
+      <span class="ndate">2025.04.10</span>
+      <span class="ntag ntag-act">活動情報</span>
+      <span class="ntext">大学生の価値実践プロジェクトが行われました。活動報告はこちらから。</span>
+    </div>
+    <div class="news-row">
+      <span class="ndate">2025.04.01</span>
+      <span class="ntag ntag-ev">イベント情報</span>
+      <span class="ntext">大学生向けオンライン説明会を開催します。参加登録受付中。</span>
+    </div>
+    <div class="news-row">
+      <span class="ndate">2025.03.20</span>
+      <span class="ntag ntag-act">活動情報</span>
+      <span class="ntext">2024年度プログラム修了生によるDemo Dayレポートを公開しました。</span>
+    </div>
+  </div>
+  <div class="btn-more-wrap fade-up">
+    <a class="btn-more" href="#">さらに表示</a>
+  </div>
+</div>
+
+<div class="footer-scene">
+  <svg viewBox="0 0 1200 220" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax slice" style="position:absolute;bottom:0;width:100%;height:100%;">
+    <rect x="0" y="140" width="1200" height="80" fill="#c8e4f0"/>
+    <rect x="20" y="110" width="28" height="90" fill="#a8c4d8" rx="2"/>
+    <rect x="55" y="95" width="20" height="105" fill="#98b4c8" rx="2"/>
+    <rect x="108" y="85" width="22" height="115" fill="#90a8bc" rx="2"/>
+    <rect x="178" y="60" width="14" height="140" fill="#c83030" rx="2"/>
+    <rect x="198" y="78" width="32" height="122" fill="#90a8bc" rx="2"/>
+    <rect x="238" y="68" width="46" height="132" fill="#80989c" rx="3"/>
+    <rect x="292" y="90" width="26" height="110" fill="#a8c0d0" rx="2"/>
+    <rect x="355" y="85" width="24" height="115" fill="#b0c4d4" rx="2"/>
+    <rect x="415" y="82" width="30" height="118" fill="#8898a8" rx="2"/>
+    <rect x="490" y="70" width="16" height="130" fill="#b8d0e0" rx="2"/>
+    <rect x="515" y="88" width="28" height="112" fill="#90a8b8" rx="2"/>
+    <rect x="586" y="75" width="24" height="125" fill="#98b0c0" rx="2"/>
+    <rect x="640" y="30" width="8" height="60" fill="#c83030"/>
+    <path d="M636 30 L644 30 L648 80 L632 80 Z" fill="#c83030"/>
+    <rect x="624" y="80" width="32" height="60" fill="#8090a0" rx="2"/>
+    <rect x="810" y="90" width="24" height="110" fill="#a0b8c8" rx="2"/>
+    <rect x="876" y="98" width="30" height="102" fill="#b8ccd8" rx="2"/>
+    <rect x="944" y="72" width="26" height="128" fill="#98acbc" rx="2"/>
+    <rect x="1016" y="78" width="18" height="122" fill="#88a0b0" rx="2"/>
+    <rect x="0" y="140" width="1200" height="80" fill="#d4ecf8" opacity=".7"/>
+  </svg>
+</div>
+
+<div class="footer">
+  <div class="footer-title">KOBE CVCC</div>
+  <p class="footer-main">主催：神戸市、KANDO株式会社、株式会社博報堂</p>
+  <p class="footer-co">協力：MUFG、三井住友海上、神戸商工会議所、大学都市神戸産官学プラットフォーム</p>
+</div>
+
+<script>
+const io = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }});
+},{threshold:0.1});
+document.querySelectorAll('.fade-up').forEach(el=>io.observe(el));
+</script>

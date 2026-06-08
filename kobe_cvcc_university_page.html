@@ -1,0 +1,296 @@
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Noto+Serif+JP:wght@400;600&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Noto Sans JP',sans-serif;background:#f4f9ff;color:#1a1a2e;overflow-x:hidden;}
+
+/* NAV */
+.nav{background:rgba(255,255,255,0.96);padding:12px 36px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #deeaf8;position:sticky;top:0;z-index:100;}
+.nav-logo{font-size:22px;font-weight:900;color:#2d7dd2;}
+.nav-tagline{font-size:10px;color:#667;margin-top:2px;}
+.btn-nav{background:#2d7dd2;color:#fff;font-size:12px;font-weight:700;padding:9px 20px;border-radius:20px;text-decoration:none;}
+
+/* HERO */
+.hero{background:linear-gradient(160deg,#0d3b7a 0%,#1a6fb5 50%,#3a9fd8 100%);padding:60px 40px 70px;text-align:center;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 60% at 75% 30%,rgba(255,255,255,0.08) 0%,transparent 60%);}
+.hero-badge{display:inline-block;background:rgba(255,255,255,0.18);border:1px solid rgba(255,255,255,0.4);color:#fff;font-size:10px;font-weight:700;letter-spacing:.25em;padding:5px 18px;border-radius:20px;margin-bottom:18px;opacity:0;animation:fadeUp .7s ease forwards .1s;}
+.hero-title{font-family:'Noto Sans JP',sans-serif;font-size:clamp(28px,5vw,48px);font-weight:900;color:#fff;line-height:1.2;margin-bottom:14px;opacity:0;animation:fadeUp .7s ease forwards .3s;}
+.hero-title em{font-style:normal;color:#7dd8ff;}
+.hero-sub{font-size:clamp(12px,1.6vw,15px);color:rgba(255,255,255,.82);line-height:1.85;margin-bottom:32px;opacity:0;animation:fadeUp .7s ease forwards .5s;}
+.hero-nums{display:flex;justify-content:center;gap:32px;flex-wrap:wrap;opacity:0;animation:fadeUp .7s ease forwards .7s;}
+.hero-num{text-align:center;}
+.hero-num-val{font-size:28px;font-weight:900;color:#7dd8ff;line-height:1;}
+.hero-num-val span{font-size:14px;font-weight:500;}
+.hero-num-label{font-size:10px;color:rgba(255,255,255,.65);margin-top:4px;letter-spacing:.08em;}
+.wave{display:block;width:100%;height:48px;background:#f4f9ff;clip-path:ellipse(55% 100% at 50% 100%);margin-top:-1px;}
+
+/* COMMON */
+.wrap{max-width:860px;margin:0 auto;padding:0 40px;}
+.sec-label{font-size:10px;letter-spacing:.45em;color:#2d7dd2;text-transform:uppercase;margin-bottom:6px;text-align:center;}
+.sec-title{font-family:'Noto Serif JP',serif;font-size:clamp(20px,3vw,28px);font-weight:600;color:#1a1a2e;margin-bottom:10px;text-align:center;line-height:1.4;}
+.sec-lead{font-size:13px;color:#556;line-height:1.9;text-align:center;margin-bottom:36px;}
+
+/* WHY CVCC */
+.why-sec{background:#fff;padding:64px 40px;}
+.why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;}
+.why-card{background:#f4f9ff;border:1.5px solid #d0eaf8;border-radius:16px;padding:28px 22px;}
+.why-num{font-size:40px;font-weight:900;color:#b8dff5;line-height:1;margin-bottom:12px;}
+.why-card-title{font-size:15px;font-weight:700;color:#1a1a2e;margin-bottom:10px;line-height:1.4;}
+.why-card-text{font-size:12px;color:#4466aa;line-height:1.8;}
+
+/* PROGRAM OVERVIEW */
+.prog-sec{background:#f4f9ff;padding:64px 40px;}
+.overview-box{background:#fff;border-radius:16px;border:1.5px solid #d0eaf8;padding:32px 36px;display:grid;grid-template-columns:1fr auto;gap:32px;align-items:center;margin-bottom:48px;}
+.overview-text h3{font-size:16px;font-weight:700;color:#1a1a2e;margin-bottom:12px;}
+.overview-text p{font-size:13px;color:#4466aa;line-height:1.9;}
+.overview-stats{display:flex;gap:28px;flex-shrink:0;}
+.stat{text-align:center;}
+.stat-val{font-size:32px;font-weight:900;color:#2d7dd2;line-height:1;}
+.stat-val span{font-size:14px;font-weight:500;}
+.stat-label{font-size:10px;color:#889;margin-top:4px;white-space:nowrap;}
+
+/* WEEK TIMELINE */
+.timeline{position:relative;max-width:760px;margin:0 auto;}
+.timeline-track{display:flex;align-items:flex-start;position:relative;padding-top:20px;}
+.timeline-track::before{content:'';position:absolute;top:36px;left:0;right:0;height:3px;background:linear-gradient(to right,#56c0ee,#2d7dd2,#1a6fb5,#0d3b7a);}
+.tl-item{flex:1;display:flex;flex-direction:column;align-items:center;position:relative;z-index:1;}
+.tl-dot{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#2d7dd2,#56c0ee);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-size:9px;font-weight:700;letter-spacing:.03em;line-height:1.2;box-shadow:0 4px 12px rgba(45,125,210,.35);}
+.tl-dot strong{font-size:11px;}
+.tl-body{text-align:center;padding:16px 8px 0;}
+.tl-phase{font-size:13px;font-weight:700;color:#1a1a2e;margin-bottom:6px;}
+.tl-desc{font-size:11px;color:#5566aa;line-height:1.7;}
+
+/* COACHES */
+.coach-sec{background:#fff;padding:64px 40px;}
+.coach-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:24px;margin-bottom:32px;}
+.coach-card{text-align:center;}
+.coach-avatar{width:96px;height:96px;border-radius:50%;margin:0 auto 14px;overflow:hidden;background:linear-gradient(135deg,#c8e0f8,#e8f4ff);display:flex;align-items:center;justify-content:center;font-size:36px;border:3px solid #d0eaf8;}
+.coach-name{font-size:15px;font-weight:700;color:#1a1a2e;margin-bottom:6px;}
+.coach-quote{font-size:12px;font-weight:700;color:#2d7dd2;line-height:1.5;margin-bottom:8px;}
+.coach-desc{font-size:11px;color:#5566aa;line-height:1.75;}
+.btn-coaches{display:block;text-align:center;margin:0 auto;width:fit-content;padding:12px 36px;border:2px solid #1a1a2e;border-radius:8px;font-size:13px;font-weight:700;color:#1a1a2e;text-decoration:none;transition:all .2s;}
+.btn-coaches:hover{background:#1a1a2e;color:#fff;}
+
+/* MORE LINK */
+.more-sec{background:#eef7ff;padding:40px;text-align:center;}
+.more-sec p{font-size:13px;color:#4466aa;margin-bottom:16px;}
+.btn-more-link{display:inline-block;padding:12px 36px;background:#fff;border:2px solid #2d7dd2;border-radius:8px;font-size:13px;font-weight:700;color:#2d7dd2;text-decoration:none;transition:all .2s;}
+.btn-more-link:hover{background:#2d7dd2;color:#fff;}
+
+/* CTA */
+.cta-sec{background:linear-gradient(135deg,#0d3b7a,#1a6fb5 60%,#3a9fd8);padding:72px 40px;text-align:center;}
+.cta-warning{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);color:#fff;font-size:11px;font-weight:700;padding:5px 14px;border-radius:20px;margin-bottom:20px;letter-spacing:.05em;}
+.cta-title{font-family:'Noto Serif JP',serif;font-size:clamp(20px,3vw,28px);font-weight:600;color:#fff;margin-bottom:12px;}
+.cta-sub{font-size:13px;color:rgba(255,255,255,.8);line-height:1.8;margin-bottom:36px;}
+.btn-cta{display:inline-block;padding:18px 56px;background:#fff;color:#1a5cb0;font-size:15px;font-weight:700;border-radius:40px;text-decoration:none;transition:all .25s;box-shadow:0 6px 24px rgba(0,0,0,0.18);}
+.btn-cta:hover{background:#e8f3ff;transform:translateY(-2px);}
+
+.footer{background:#102a50;padding:28px 40px;text-align:center;}
+.footer-title{font-size:18px;font-weight:900;color:#7dd8ff;margin-bottom:8px;}
+.footer-main{font-size:12px;color:#88aad0;margin-bottom:4px;}
+.footer-co{font-size:11px;color:#4d6e90;line-height:1.8;}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+.fu{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s ease;}
+.fu.in{opacity:1;transform:translateY(0);}
+
+@media(max-width:640px){
+  .overview-box{grid-template-columns:1fr;}
+  .overview-stats{justify-content:center;}
+  .timeline-track{flex-wrap:wrap;gap:24px;}
+  .timeline-track::before{display:none;}
+  .wrap{padding:0 20px;}
+  .why-sec,.prog-sec,.coach-sec,.more-sec,.cta-sec{padding:48px 20px;}
+}
+</style>
+
+<nav class="nav">
+  <div>
+    <div class="nav-logo">KOBE CVCC</div>
+    <div class="nav-tagline">課題解決人材・次世代産業創造人材育成プログラム</div>
+  </div>
+  <a class="btn-nav" href="#">詳細を見る</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">UNIVERSITY PROGRAM</div>
+  <h1 class="hero-title">大学生向け<br><em>KOBE CVCC</em>プログラム</h1>
+  <p class="hero-sub">「やりたいこと（Wish）」を出発点に、プロのコーチと一緒に顧客価値を探究。<br>8週間で、アイデアを社会の価値に変える。</p>
+  <div class="hero-nums">
+    <div class="hero-num">
+      <div class="hero-num-val">8<span>週間</span></div>
+      <div class="hero-num-label">集中プログラム</div>
+    </div>
+    <div class="hero-num">
+      <div class="hero-num-val">3<span>〜5</span></div>
+      <div class="hero-num-label">人の少人数制</div>
+    </div>
+    <div class="hero-num">
+      <div class="hero-num-val">90<span>分</span></div>
+      <div class="hero-num-label">週1回セッション</div>
+    </div>
+  </div>
+</div>
+<div class="wave"></div>
+
+<!-- WHY CVCC -->
+<div class="why-sec">
+  <div class="wrap">
+    <div class="fu">
+      <div class="sec-label">Why CVCC</div>
+      <h2 class="sec-title">「やりたいこと（Wish）」を見つけて、<br>顧客の価値へ。</h2>
+      <p class="sec-lead">CVCCは、学生の「やりたいこと」だけでは終わらせません。<br>プロの視点で「顧客にとっての価値」に変え、実際に社会に届けるところまで伴走します。</p>
+    </div>
+    <div class="why-grid fu">
+      <div class="why-card">
+        <div class="why-num">01</div>
+        <div class="why-card-title">少人数だからこそ、<br>一人ひとりに向き合える</div>
+        <p class="why-card-text">1プログラム3〜5人の少人数制。一人ひとりの「やりたいこと」に、プロのコーチが本気で向き合います。大人数の講義では得られない密度の高い学びがここにあります。</p>
+      </div>
+      <div class="why-card">
+        <div class="why-num">02</div>
+        <div class="why-card-title">ビジネスのプロが<br>コーチとして伴走</div>
+        <p class="why-card-text">価値創造の経験豊富なプロフェッショナルが、週次のオンラインセッションで伴走。「なぜ？」「誰のため？」を繰り返し問いかけながら、あなたの考えを磨いていきます。</p>
+      </div>
+      <div class="why-card">
+        <div class="why-num">03</div>
+        <div class="why-card-title">企業との共創で、<br>社会に届けるのがゴール</div>
+        <p class="why-card-text">単なる発表で終わらず、企業の協力を得て実際にビジネスとして世に出すことを目指します。過去の受講生はアプリやサービスを実際にリリースしています。</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROGRAM CONTENTS -->
+<div class="prog-sec">
+  <div class="wrap">
+    <div class="fu">
+      <div class="sec-label">Program</div>
+      <h2 class="sec-title">8週間で、アイデアを社会の価値に変える</h2>
+      <p class="sec-lead">週1回90分のオンラインセッション。少人数だからこそ実現する、密度の高いプログラムです。</p>
+    </div>
+
+    <div class="overview-box fu">
+      <div class="overview-text">
+        <h3>プログラム概要</h3>
+        <p>「やりたいこと（Wish）」を出発点に、プロのコーチと一緒に顧客価値を探究します。インプットだけでなく、毎週アウトプットを繰り返しながら、最終的に企業への提案・社会実装を目指します。</p>
+      </div>
+      <div class="overview-stats">
+        <div class="stat">
+          <div class="stat-val">3<span>-5</span></div>
+          <div class="stat-label">人の少人数制</div>
+        </div>
+        <div class="stat">
+          <div class="stat-val">8<span>週間</span></div>
+          <div class="stat-label">集中プログラム</div>
+        </div>
+        <div class="stat">
+          <div class="stat-val">90<span>分</span></div>
+          <div class="stat-label">週1回セッション</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline fu">
+      <div class="timeline-track">
+        <div class="tl-item">
+          <div class="tl-dot"><span>Week</span><strong>1-2</strong></div>
+          <div class="tl-body">
+            <div class="tl-phase">Study</div>
+            <div class="tl-desc">顧客バリュー理論を学び、自分のWishを言語化する</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"><span>Week</span><strong>3-4</strong></div>
+          <div class="tl-body">
+            <div class="tl-phase">Planning</div>
+            <div class="tl-desc">顧客調査を行い、価値仮説とビジネスモデルを設計</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"><span>Week</span><strong>5-6</strong></div>
+          <div class="tl-body">
+            <div class="tl-phase">Brush up</div>
+            <div class="tl-desc">プロの視点でブラッシュアップ。価値を磨き上げる</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"><span>Week</span><strong>7-8</strong></div>
+          <div class="tl-body">
+            <div class="tl-phase">Presentation</div>
+            <div class="tl-desc">企業や社会へ向けたプレゼンテーション。実装へ</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- COACHES -->
+<div class="coach-sec">
+  <div class="wrap">
+    <div class="fu">
+      <div class="sec-label">Coaches</div>
+      <h2 class="sec-title">あなたに伴走するプロたち</h2>
+      <p class="sec-lead">ビジネスの最前線で活躍してきたプロフェッショナルが、一人ひとりに向き合います。</p>
+    </div>
+    <div class="coach-grid fu">
+      <div class="coach-card">
+        <div class="coach-avatar">👨‍💼</div>
+        <div class="coach-name">高橋 輝行</div>
+        <div class="coach-quote">「日本を、価値創造立国へ。」</div>
+        <p class="coach-desc">価値創造の理論と実践の両面から、学生の可能性を引き出します。</p>
+      </div>
+      <div class="coach-card">
+        <div class="coach-avatar">👨‍💻</div>
+        <div class="coach-name">覚張 正浩</div>
+        <div class="coach-quote">「役職ではなく、『役割』で議論するからこそ」</div>
+        <p class="coach-desc">ライブ・配信エンタメ事業の創出経験を活かし、顧客価値の本質を引き出します。</p>
+      </div>
+      <div class="coach-card">
+        <div class="coach-avatar">👨‍🏫</div>
+        <div class="coach-name">富岡 淳</div>
+        <div class="coach-quote">「価値は、自由な議論の中から生まれる」</div>
+        <p class="coach-desc">カネボウ食品グループで24年間培ったマーケティング・ブランド戦略の知見で伴走します。</p>
+      </div>
+      <div class="coach-card">
+        <div class="coach-avatar">👨‍🎨</div>
+        <div class="coach-name">森 浩昭</div>
+        <div class="coach-quote">「価値も、キャリアも、意志がつくる。」</div>
+        <p class="coach-desc">TBWA等グローバル広告エージェンシーで30年以上、マーケティングと経営に携わってきたプロです。</p>
+      </div>
+    </div>
+    <a class="btn-coaches fu" href="#">Coachesの詳細へ　→</a>
+  </div>
+</div>
+
+<!-- MORE LINK -->
+<div class="more-sec">
+  <div class="fu">
+    <p>さらに詳しくCVCCを知りたい方はこちら</p>
+    <a class="btn-more-link" href="https://cvcc-program.jp" target="_blank">CVCCプログラム公式サイトへ　→</a>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta-sec">
+  <div class="fu">
+    <div class="cta-warning">⚠️ Googleフォームに移動します</div>
+    <h2 class="cta-title">本プログラムへ申し込む</h2>
+    <p class="cta-sub">学部・専攻不問。「やってみたい」その気持ちが、すべての出発点です。<br>まずは説明会へ気軽にご参加ください。</p>
+    <a class="btn-cta" href="#" target="_blank">Googleフォームにアクセス　→</a>
+  </div>
+</div>
+
+<div class="footer">
+  <div class="footer-title">KOBE CVCC</div>
+  <p class="footer-main">主催：神戸市、KANDO株式会社、株式会社博報堂</p>
+  <p class="footer-co">協力：MUFG、三井住友海上、神戸商工会議所、大学都市神戸産官学プラットフォーム</p>
+</div>
+
+<script>
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+},{threshold:0.08});
+document.querySelectorAll('.fu').forEach(el=>io.observe(el));
+</script>
